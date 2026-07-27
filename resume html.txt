@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Resume</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="resume">
+
+    <!-- Header -->
+    <header>
+        <img src="https://via.placeholder.com/120" alt="Profile Photo" class="profile-img">
+        <div class="header-text">
+            <h1>Sreeja Reddy</h1>
+            <p>CSE(AIML) Student</p>
+            <p>Email: gorlasreejareddy@gmail.com | Phone: +91 9515050605</p>
+            <p>Location:Kokapet, Hyderabad, India</p>
+        </div>
+    </header>
+
+    <!-- Left Side -->
+    <aside class="sidebar">
+        <section>
+            <h2>Skills</h2>
+            <ul>
+                <li>Languages: Python, Java, C, SQL, HTML5</li>
+                <li>Databases: MySQL</li>
+                <li>Developer Tools: Git, GitHub</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Education</h2>
+            <h3>Chaitanya Bharathi Institute of Technology</h3>
+            <p>BE in Computer Science Engineering (AI-ML)</p>
+            <p>2024 - 2028</p>
+            <p>Coursework: Data Structures and Algorithms, Object-Oriented Programming, Database
+Management Systems, Artificial Intelligence, Machine Learning</p>
+        </section>
+
+        <section>
+            <h2>Languages</h2>
+            <ul>
+                <li>English</li>
+                <li>Telugu</li>
+                <li>Hindi</li>
+            </ul>
+        </section>
+    </aside>
+
+        <section>
+            <h2>Experience</h2>
+
+            <div class="student">
+                <h3>CSE(AIML) Student</h3>
+                <ul>
+                    <li>Deputy Head of Management and Joint Secretary - Neural Nexus, CBIT</li>
+                    <li>Deputy Head of Management - Robotics Club</li>
+                    <li>Participated in technical workshops and AI-related seminars.</li>
+                    <li>Attended webinars and workshops on Artificial Intelligence and Data Analytics.</li>
+                </ul>
+            </div>
+
+        </section>
+
+        <section>
+            <h2>Projects</h2>
+            <ul>
+                <li><strong>Prescription Analyser using Voice Assistant:</strong> Personal portfolio using HTML, CSS, and JavaScript.</li>
+                <li><strong>Privacy Preserving Credit Worthiness Evaluator with FinTech</strong> Real-time weather application using API.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Certifications</h2>
+            <ul>
+                <li>Oracle Certified Foundations Associate</li>
+                <li>IBM Build Create AI Agent with CSRBOX</li>
+                <li>GEN AI BY GOOGLE</li>
+            </ul>
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
