@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+</head>
+<link rel="stylesheet" href="css/bootstrap.min.css">
+<link rel="stylesheet" href="bg.css">
+<body>
+   <div class="container">
+    <h1 style="margin-bottom: 10px;">Quiz</h1>
+    <div id="timer" style="margin-bottom: 10px;">Time: <span id="time">60</span> seconds</div>
+    <h3 id="question"></h3>
+    <div id="options"></div>
+    <button id="next-btn" onclick="nextQuestion()">Next</button>
+    <h3 id="score"></h3>
+   </div> 
+   <script src="const quiz.js"></script>
+   <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
