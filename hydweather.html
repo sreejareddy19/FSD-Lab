@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hyderabad & AP Weather</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:Arial;
+min-height:100vh;
+padding:30px 15px;
+background:linear-gradient(135deg,#1565c0,#00bcd4);
+}
+
+.container{max-width:1000px;margin:auto}
+
+header{
+text-align:center;
+color:white;
+margin-bottom:25px;
+}
+
+header h1{font-size:36px;margin-bottom:8px}
+header p{font-size:17px}
+
+.search{
+display:flex;
+gap:10px;
+margin-bottom:20px;
+}
+
+select,button{
+padding:15px;
+border:0;
+border-radius:12px;
+font-size:16px;
+}
+
+select{flex:1}
+
+button{
+background:#111827;
+color:white;
+cursor:pointer;
+padding:15px 25px;
+}
+
+button:hover{background:#2563eb}
+
+#msg{
+text-align:center;
+color:white;
+margin:15px;
+}
+
+.card{
+background:rgba(255,255,255,.94);
+border-radius:25px;
+padding:30px;
+text-align:center;
+box-shadow:0 15px 35px #0003;
+margin-bottom:25px;
+}
+
+#location{
+font-size:28px;
+color:#174ea6;
+}
+
+.icon{font-size:70px;margin:10px}
+
+.temp{
+font-size:60px;
+font-weight:bold;
+color:#1976d2;
+}
+
+.desc{
+font-size:20px;
+margin:10px 0 25px;
+color:#555;
+}
+
+.details{
+display:flex;
+justify-content:center;
+gap:20px;
+}
+
+.detail{
+background:#e3f2fd;
+padding:15px 30px;
+border-radius:15px;
+display:flex;
+flex-direction:column;
+gap:5px;
+}
+
+.detail span:last-child{
+font-weight:bold;
+color:#1976d2;
+}
+
+h2.title{
+color:white;
+text-align:center;
+margin-bottom:15px;
+}
+
+.forecast{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:15px;
+}
+
+.forecast-card{
+background:white;
+padding:20px 10px;
+border-radius:18px;
+text-align:center;
+transition:.3s;
+}
+
+.forecast-card:hover{
+transform:translateY(-6px);
+box-shadow:0 10px 25px #0003;
+}
+
+.forecast-icon{
+font-size:35px;
+margin:10px;
+}
+
+.max{
+font-size:23px;
+font-weight:bold;
+color:#1976d2;
+margin:7px;
+}
+
+.min{color:#777}
+
+.hidden{display:none}
+
+@media(max-width:700px){
+.search{flex-direction:column}
+button{width:100%}
+.forecast{grid-template-columns:repeat(2,1fr)}
+.details{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+<h1>🌤️ Hyderabad & AP Weather</h1>
+<p>Weather Forecast for Cities & Tourist Places</p>
+</header>
+
+<div class="search">
+
+<select id="place">
+
+<option value="">📍 Select Place</option>
+
+<optgroup label="🌆 Hyderabad">
+<option value="Hyderabad">Hyderabad</option>
+<option value="Charminar">Charminar</option>
+<option value="Golconda Fort">Golconda Fort</option>
+<option value="Hussain Sagar">Hussain Sagar</option>
+<option value="Chowmahalla Palace">Chowmahalla Palace</option>
+<option value="Ramoji Film City">Ramoji Film City</option>
+<option value="Qutub Shahi Tombs">Qutub Shahi Tombs</option>
+<option value="Salar Jung Museum">Salar Jung Museum</option>
+</optgroup>
+
+<optgroup label="🌴 Andhra Pradesh">
+<option value="Visakhapatnam">Visakhapatnam</option>
+<option value="Vijayawada">Vijayawada</option>
+<option value="Tirupati">Tirupati</option>
+<option value="Araku Valley">Araku Valley</option>
+<option value="Rushikonda Beach">Rushikonda Beach</option>
+<option value="Horsley Hills">Horsley Hills</option>
+<option value="Papikondalu">Papikondalu</option>
+<option value="Amaravati">Amaravati</option>
+<option value="Kurnool">Kurnool</option>
+<option value="Nellore">Nellore</option>
+</optgroup>
+
+</select>
+
+<button onclick="getWeather()">🔍 Get Weather</button>
+
+</div>
+
+<p id="msg"></p>
+
+<div id="weather" class="hidden">
+
+<div class="card">
+
+<h2 id="location"></h2>
+
+<div id="icon" class="icon">🌤️</div>
+
+<div class="temp">
+<span id="temperature"></span>°C
+</div>
+
+<p id="description" class="desc"></p>
+
+<div class="details">
+
+<div class="detail">
+<span>💧</span>
+<strong>Humidity</strong>
+<span><span id="humidity"></span>%</span>
+</div>
+
+<div class="detail">
+<span>💨</span>
+<strong>Wind</strong>
+<span><span id="wind"></span> km/h</span>
+</div>
+
+</div>
+
+</div>
+
+<h2 class="title">📅 5-Day Forecast</h2>
+
+<div id="forecast" class="forecast"></div>
+
+</div>
+
+</div>
+
+<script>
+
+const $=id=>document.getElementById(id);
+
+async function getWeather(){
+
+let place=$("place").value;
+
+if(!place){
+$("msg").textContent="⚠️ Please select a place.";
+$("weather").classList.add("hidden");
+return;
+}
+
+$("msg").textContent="Loading weather...";
+$("weather").classList.add("hidden");
+
+try{
+
+let geo=await fetch(
+`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(place)}&count=1&language=en&format=json`
+);
+
+let g=await geo.json();
+
+if(!g.results?.length)
+throw Error("Location not found.");
+
+let p=g.results[0];
+
+
+let api=await fetch(
+`https://api.open-meteo.com/v1/forecast?latitude=${p.latitude}&longitude=${p.longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=5`
+);
+
+if(!api.ok)
+throw Error("Weather data unavailable.");
+
+let d=await api.json();
+
+let code=d.current.weather_code;
+
+$("location").textContent=
+"📍 "+p.name+", "+p.country;
+
+$("icon").textContent=icon(code);
+
+$("temperature").textContent=
+Math.round(d.current.temperature_2m);
+
+$("description").textContent=
+description(code);
+
+$("humidity").textContent=
+d.current.relative_humidity_2m;
+
+$("wind").textContent=
+d.current.wind_speed_10m;
+
+$("forecast").innerHTML=
+d.daily.time.map((date,i)=>`
+
+<div class="forecast-card">
+
+<h3>
+${new Date(date).toLocaleDateString(
+"en-US",{weekday:"short"}
+)}
+</h3>
+
+<div class="forecast-icon">
+${icon(d.daily.weather_code[i])}
+</div>
+
+<p>
+${description(d.daily.weather_code[i])}
+</p>
+
+<p class="max">
+${Math.round(
+d.daily.temperature_2m_max[i]
+)}°C
+</p>
+
+<p class="min">
+Low ${Math.round(
+d.daily.temperature_2m_min[i]
+)}°C
+</p>
+
+</div>
+
+`).join("");
+
+$("msg").textContent="";
+$("weather").classList.remove("hidden");
+
+}
+
+catch(e){
+
+$("msg").textContent="❌ "+e.message;
+$("weather").classList.add("hidden");
+
+}
+
+}
+
+
+function description(c){
+
+let x={
+0:"Clear Sky",
+1:"Mainly Clear",
+2:"Partly Cloudy",
+3:"Cloudy",
+45:"Fog",
+48:"Fog",
+51:"Light Drizzle",
+53:"Drizzle",
+55:"Heavy Drizzle",
+61:"Light Rain",
+63:"Rain",
+65:"Heavy Rain",
+71:"Light Snow",
+73:"Snow",
+75:"Heavy Snow",
+80:"Rain Showers",
+81:"Rain Showers",
+82:"Heavy Showers",
+95:"Thunderstorm"
+};
+
+return x[c]||"Unknown";
+
+}
+
+
+function icon(c){
+
+let x={
+0:"☀️",
+1:"🌤️",
+2:"⛅",
+3:"☁️",
+45:"🌫️",
+48:"🌫️",
+51:"🌦️",
+53:"🌦️",
+55:"🌧️",
+61:"🌧️",
+63:"🌧️",
+65:"🌧️",
+71:"🌨️",
+73:"🌨️",
+75:"❄️",
+80:"🌦️",
+81:"🌦️",
+82:"⛈️",
+95:"⛈️"
+};
+
+return x[c]||"🌡️";
+
+}
+
+</script>
+
+</body>
+</html>
